@@ -67,6 +67,14 @@ import TWTIntro from "../../Assets/Projects/Time Will Tell/GameIntro.png"
 import TWTHowToPlay from "../../Assets/Projects/Time Will Tell/GameHowToPlay.png"
 import TWTGameplay from "../../Assets/Projects/Time Will Tell/GamePlay.png"
 
+// Sock Keeper
+import SKCover from "../../Assets/Projects/Sock Keeper/card.jpeg"
+import SKComic from "../../Assets/Projects/Sock Keeper/comic.png"
+import SKRequests from "../../Assets/Projects/Sock Keeper/requests.png"
+import SKTower from "../../Assets/Projects/Sock Keeper/tower.png"
+import SKMarket from "../../Assets/Projects/Sock Keeper/market.png"
+import SKTrailer from "../../Assets/Projects/Sock Keeper/trailer.mp4"
+
 // Scraping System
 import ScrapingIntro from "../../Assets/Projects/Scraping System/intro.png"
 import ScrapingOverview from "../../Assets/Projects/Scraping System/overview.png"
@@ -77,6 +85,7 @@ import ScrapingResult from "../../Assets/Projects/Scraping System/result.png"
 export const projectsData = [
   {
   id: "scraping-system",
+  isVisible: true,
   title: "Scraping System",
   category: "system",
   imgPath: ScrapingIntro,
@@ -110,7 +119,46 @@ export const projectsData = [
   isBlog: false,
 },
   {
+  id: "sock-keeper",
+  isVisible: true,
+  title: "Sock Keeper",
+  category: "game",
+  playLink: "https://engmor.itch.io/sock-keeper",
+  imgPath: SKCover,
+  description: "A top-down 3D game about protecting a very stinky sock. Every night you get requests, and you choose what to do now, what can wait, what to hand off and what to skip.",
+  shortDescription: "A time-management game where loud doesn't mean important",
+  detailedDescription: `You play Farhan, a shy jerboa who just became the new Sockkeeper of a desert village. The village is safe because of one old, smelly sock on top of a tower. Its smell keeps predators away. Barghout, a loud flea with a tiny megaphone, rides on your shoulder and helps you along.
+
+  Each night you have 12 hours. Villagers come with requests, some silly and some serious. For each one you choose: do it today, do it tomorrow, give it to a helper, or skip it. Time only passes when you do a task. If you pick wrong, a fox might steal the sock or someone might wash it. In the morning you get a report that shows how you spent your time and which choices were right.
+
+  The game is based on the Eisenhower Matrix, a simple way to sort tasks by what's urgent and what's important. We made it as a small team in Unity 6. I worked on the gameplay systems: tasks and requests, the clock, threats, the morning report, saving, the HUD, Barghout and the tutorial, and putting the art into the game.`,
+  keyFeatures: [
+    "Days, tasks and threats set up as data, so new content needs no code",
+    "Time only moves when you finish a task",
+    "Four choices for every request: today, tomorrow, delegate or delete",
+    "Tasks you put off too long turn into emergencies",
+    "Threats with their own characters and short comics",
+    "A morning report with your score and why each choice was right or wrong",
+    "Barghout gives hints and walks you to important places",
+    "The game saves every morning",
+  ],
+  technologies: [
+    "Unity 6 (URP)",
+    "C#",
+    "VContainer (DI)",
+    "UniTask",
+    "Cinemachine",
+    "AI Navigation",
+    "UI Toolkit",
+    "Modular Data-Driven Design",
+  ],
+  images: [SKComic, SKRequests, SKTower, SKMarket],
+  videos: [SKTrailer],
+  isBlog: false,
+},
+  {
   id: "time-will-tell",
+  isVisible: true,
   title: "Time Will Tell",
   category: "game",
   playLink: "https://engmor.itch.io/time-will-tell",
@@ -143,6 +191,7 @@ export const projectsData = [
   isBlog: false,
 },  {
   id: "roz-blaban",
+  isVisible: true,
   title: "Roz Blaban",
   category: "game",
   playLink: "https://emaaaw.itch.io/rozblaban",
@@ -172,6 +221,7 @@ export const projectsData = [
   isBlog: false,
 },  {
   id: "ba-your-spirit-guide",
+  isVisible: true,
   title: "Ba: Your Spirit Guide",
   category: "mobile",
   imgPath: YSGLogo,
@@ -203,6 +253,7 @@ export const projectsData = [
 },
   {
   id: "compass-navigation-simulation",
+  isVisible: false,
   title: "Compass Navigation Simulation",
   category: "vr",
   imgPath: CompassIntroImage,
@@ -233,6 +284,7 @@ export const projectsData = [
   
   {
   id: "Maritime-Training-Simulation",
+  isVisible: true,
   title: "Maritime Training Simulation",
   category: "vr",
   imgPath: ShipIntroImage,
@@ -264,6 +316,7 @@ export const projectsData = [
 },
  {
   id: "crisis-simulation",
+  isVisible: false,
   title: "Crisis Simulation",
   category: "vr",
   imgPath: CrisisIntroImage,
@@ -302,6 +355,7 @@ export const projectsData = [
 
   {
   id: "Fruithalla",
+  isVisible: true,
   title: "FRUITHALLA",
   category: "game",
   playLink: "https://engmor.itch.io/fruithalla",
@@ -344,6 +398,7 @@ export const projectsData = [
 },
 {
   id: "infrastructure-digital-twin",
+  isVisible: false,
   title: "Infrastructure Digital Twin",
   category: "vr",
   imgPath: DXBIntroImage,
@@ -379,6 +434,7 @@ export const projectsData = [
 },
   {
     id: "sterile-environment-training",
+    isVisible: true,
     title: "Sterile Environment VR Training",
     category: "vr",
     imgPath: VRCIntroImage,
@@ -406,6 +462,7 @@ export const projectsData = [
   },
   {
   id: "explainable-thoracic-diagnosis",
+  isVisible: true,
   title: "XAI for Thoracic Diagnosis",
   category: "software",
   imgPath: CXRIntroImage,
@@ -447,6 +504,7 @@ export const projectsData = [
 },
   {
   id: "ai-chess-engine",
+  isVisible: true,
   title: "AI Chess Engine",
   category: "software",
   imgPath: ChessIntroImage,
@@ -481,6 +539,7 @@ export const projectsData = [
 },
 {
   id: "educational-management-system",
+  isVisible: true,
   title: "Educational Management System",
   category: "software",
   imgPath: EMSIntroImage,
@@ -518,6 +577,7 @@ export const projectsData = [
 },
 {
   id: "xo-arm-tiva-c",
+  isVisible: true,
   title: "XO–ARM Game",
   category: "software",
   imgPath: XOIntroImage,
@@ -555,6 +615,7 @@ export const projectsData = [
 },
 {
   id: "springs-restaurant",
+  isVisible: true,
   title: "Spring’s Restaurant",
   category: "software",
   imgPath: SpringsIntroImage,
@@ -591,5 +652,5 @@ export const projectsData = [
 }
 ];
 export const getProjectById = (id) => {
-  return projectsData.find((project) => project.id === id);
+  return projectsData.find((project) => project.id === id && project.isVisible);
 };

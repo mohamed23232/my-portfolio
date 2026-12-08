@@ -12,8 +12,13 @@ const sections = [
   { category: "system", title: "System", label: "Systems" },
 ];
 
+const visibleProjects = projectsData.filter((project) => project.isVisible);
+const visibleSections = sections.filter((section) =>
+  visibleProjects.some((project) => project.category === section.category)
+);
+
 function Projects() {
-  const [activeSection, setActiveSection] = useState(sections[0].category);
+  const [activeSection, setActiveSection] = useState(visibleSections[0]?.category);
 
   // Highlight the section currently in view
   useEffect(() => {
@@ -27,7 +32,7 @@ function Projects() {
       },
       { rootMargin: "-40% 0px -55% 0px" }
     );
-    sections.forEach((section) => {
+    visibleSections.forEach((section) => {
       const element = document.getElementById(`projects-${section.category}`);
       if (element) observer.observe(element);
     });
@@ -51,7 +56,7 @@ function Projects() {
           Here are a few projects I've worked on recently.
         </p>
         <div className="project-category-nav">
-          {sections.map((section) => (
+          {visibleSections.map((section) => (
             <button
               key={section.category}
               className={`project-category-pill ${
@@ -61,12 +66,12 @@ function Projects() {
             >
               {section.label}
               <span className="project-category-count">
-                {projectsData.filter((project) => project.category === section.category).length}
+                {visibleProjects.filter((project) => project.category === section.category).length}
               </span>
             </button>
           ))}
         </div>
-        {sections.map((section) => (
+        {visibleSections.map((section) => (
           <div
             key={section.category}
             id={`projects-${section.category}`}
@@ -76,7 +81,7 @@ function Projects() {
               {section.title} <strong className="purple">Projects</strong>
             </h2>
             <Row style={{ justifyContent: "center", paddingBottom: "10px" }}>
-              {projectsData
+              {visibleProjects
                 .filter((project) => project.category === section.category)
                 .map((project) => (
                   <Col md={4} className="project-card" key={project.id}>
